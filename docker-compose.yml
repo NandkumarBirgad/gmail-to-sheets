@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  gmail-to-sheets:
+    build: .
+    container_name: gmail_to_sheets
+    volumes:
+      # Persist credentials and state
+      - ./credentials:/app/credentials
+      # Persist logs
+      - ./logs:/app/logs
+    # Keep container running for introspection if needed, or just run the script
+    # restart: on-failure
+    environment:
+      - PYTHONUNBUFFERED=1
